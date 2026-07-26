@@ -1,5 +1,8 @@
 # Estonian Case-Law Citation Network
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21598030.svg)](https://doi.org/10.5281/zenodo.21598030)
+[![Licence: CC BY-SA 4.0](https://img.shields.io/badge/licence-CC%20BY--SA%204.0-blue.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+
 Every citation made by an Estonian court, as a machine-readable graph.
 
 Estonian courts publish their decisions, and the state publishes its legislation,
@@ -127,10 +130,32 @@ The underlying decisions and legislation are public documents of the Republic of
 Estonia; the citation extraction, resolution and structuring are the work of
 Nimistu MTÜ.
 
-Please cite as:
+## Citation
+
+Archived on Zenodo with a DOI. The concept DOI below always resolves to the
+newest version; cite the version DOI if you need to pin an exact release.
+
+| | |
+|---|---|
+| Concept DOI (all versions) | [10.5281/zenodo.21598030](https://doi.org/10.5281/zenodo.21598030) |
+| Version 1.0.0 | [10.5281/zenodo.21598031](https://doi.org/10.5281/zenodo.21598031) |
 
 > Nimistu MTÜ (2026). *Estonian Case-Law Citation Network* (Version 1.0.0)
-> [Data set]. Zenodo. DOI-TO-BE-INSERTED
+> [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21598030
+
+BibTeX:
+
+```bibtex
+@dataset{nimistu_2026_case_law_citations,
+  author    = {{Nimistu MTÜ}},
+  title     = {Estonian Case-Law Citation Network},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.21598030},
+  url       = {https://doi.org/10.5281/zenodo.21598030}
+}
+```
 
 ## About
 
