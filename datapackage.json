@@ -1,0 +1,292 @@
+{
+  "name": "estonia-case-law-citation-network",
+  "title": "Estonian Case-Law Citation Network",
+  "description": "Every citation made by an Estonian court decision, as a machine-readable graph: 3.05 million decision-to-statute edges, 271,646 decision-to-decision edges and 18,359 decision-to-EU-instrument edges, spanning 1993-2026. Extracted from the full text of 564,176 published decisions. Contains no judgment text and no party names.",
+  "homepage": "https://lahend.ee",
+  "version": "1.0.0",
+  "created": "2026-07-26T00:00:00Z",
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0",
+      "title": "Creative Commons Attribution-ShareAlike 4.0",
+      "path": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Nimistu MTÜ",
+      "email": "info@nimistu.ee",
+      "path": "https://nimistu.ee",
+      "role": "publisher"
+    }
+  ],
+  "keywords": [
+    "estonia",
+    "case law",
+    "citation network",
+    "legal citations",
+    "court decisions",
+    "kohtupraktika",
+    "kohtulahendid",
+    "legislation",
+    "empirical legal studies",
+    "legal informatics",
+    "network analysis",
+    "open data"
+  ],
+  "sources": [
+    {
+      "title": "Riigi Teataja - Estonian court decisions",
+      "path": "https://www.riigiteataja.ee/kohtulahendid/"
+    },
+    {
+      "title": "Riigi Teataja - consolidated legislation (open data)",
+      "path": "https://www.riigiteataja.ee/avaandmed.html"
+    },
+    {
+      "title": "lahend.ee - free full-text search over the corpus",
+      "path": "https://lahend.ee"
+    }
+  ],
+  "resources": [
+    {
+      "name": "rulings",
+      "path": "data/rulings.csv.gz",
+      "title": "Court decisions (nodes)",
+      "description": "One row per published decision. No judgment text, no party names.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "compression": "gz",
+      "schema": {
+        "fields": [
+          {
+            "name": "ruling_id",
+            "type": "integer",
+            "description": "Stable identifier; resolves at https://lahend.ee/lahend/{ruling_id}-{case_no_slug}"
+          },
+          {
+            "name": "case_no",
+            "type": "string",
+            "description": "Court case number, e.g. 2-19-134841/34"
+          },
+          {
+            "name": "court",
+            "type": "string",
+            "description": "Court and courthouse as published"
+          },
+          {
+            "name": "instance",
+            "type": "string",
+            "description": "Normalised court level",
+            "constraints": {
+              "enum": [
+                "maakohus",
+                "halduskohus",
+                "ringkonnakohus",
+                "riigikohus",
+                null
+              ]
+            }
+          },
+          {
+            "name": "case_type",
+            "type": "string",
+            "description": "Branch of law",
+            "constraints": {
+              "enum": [
+                "tsiviil",
+                "haldus",
+                "kriminaal",
+                null
+              ]
+            }
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Subject category as classified by the court"
+          },
+          {
+            "name": "decision_date",
+            "type": "date",
+            "description": "Date the decision was pronounced, else published"
+          },
+          {
+            "name": "case_root",
+            "type": "string",
+            "description": "Case number without the document suffix; shared by every instance hearing the same case"
+          },
+          {
+            "name": "cited_by_count",
+            "type": "integer",
+            "description": "How many later decisions cite this case (authority score)"
+          },
+          {
+            "name": "has_full_text",
+            "type": "boolean",
+            "description": "Whether the full text was available for citation extraction"
+          }
+        ],
+        "primaryKey": "ruling_id"
+      }
+    },
+    {
+      "name": "acts",
+      "path": "data/acts.csv.gz",
+      "title": "Cited legislation (nodes)",
+      "description": "The 197 acts that Estonian case law actually cites. Abbreviations come from the curated resolver table, not from Riigi Teataja's sparse and occasionally incorrect lyhend field.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "compression": "gz",
+      "schema": {
+        "fields": [
+          {
+            "name": "act_id",
+            "type": "integer",
+            "description": "Riigi Teataja terviktekstiGrupiID; resolves at https://www.riigiteataja.ee/akt/{act_id}"
+          },
+          {
+            "name": "abbrevs",
+            "type": "string",
+            "description": "Pipe-separated abbreviations that resolve to this act, lower-cased, as used by the citation resolver"
+          },
+          {
+            "name": "title_et",
+            "type": "string",
+            "description": "Act title in Estonian"
+          },
+          {
+            "name": "act_type",
+            "type": "string",
+            "description": "seadus, määrus, otsus, ..."
+          },
+          {
+            "name": "is_in_force",
+            "type": "boolean"
+          }
+        ],
+        "primaryKey": "act_id"
+      }
+    },
+    {
+      "name": "ruling-law-citations",
+      "path": "data/ruling_law_citations.csv.gz",
+      "title": "Decision to statutory provision (edges)",
+      "description": "The main edge table: which decision relies on which provision. 94.2% resolve to a known act.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "compression": "gz",
+      "schema": {
+        "fields": [
+          {
+            "name": "ruling_id",
+            "type": "integer"
+          },
+          {
+            "name": "act_id",
+            "type": "integer",
+            "description": "Null where the cited abbreviation could not be resolved to an act"
+          },
+          {
+            "name": "act_abbrev_as_cited",
+            "type": "string",
+            "description": "The abbreviation exactly as it appears in the judgment"
+          },
+          {
+            "name": "paragraph",
+            "type": "string",
+            "description": "The § number, e.g. '430' or '5-1'"
+          },
+          {
+            "name": "subsection",
+            "type": "string",
+            "description": "The lõige (subsection), where the citation names one"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "ruling_id",
+            "reference": {
+              "resource": "rulings",
+              "fields": "ruling_id"
+            }
+          },
+          {
+            "fields": "act_id",
+            "reference": {
+              "resource": "acts",
+              "fields": "act_id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ruling-citations",
+      "path": "data/ruling_citations.csv.gz",
+      "title": "Decision to earlier case (edges)",
+      "description": "Precedent edges. The target is a case root, because every instance hearing a case reuses it.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "compression": "gz",
+      "schema": {
+        "fields": [
+          {
+            "name": "from_ruling_id",
+            "type": "integer"
+          },
+          {
+            "name": "cited_case_root",
+            "type": "string",
+            "description": "Join to rulings.case_root"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "from_ruling_id",
+            "reference": {
+              "resource": "rulings",
+              "fields": "ruling_id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "eu-citations",
+      "path": "data/eu_citations.csv.gz",
+      "title": "Decision to EU instrument (edges)",
+      "description": "Where an Estonian decision applies an EU regulation, directive or judgment.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "compression": "gz",
+      "schema": {
+        "fields": [
+          {
+            "name": "ruling_id",
+            "type": "integer"
+          },
+          {
+            "name": "celex",
+            "type": "string",
+            "description": "CELEX identifier; resolves at https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:{celex}"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "fields": "ruling_id",
+            "reference": {
+              "resource": "rulings",
+              "fields": "ruling_id"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
