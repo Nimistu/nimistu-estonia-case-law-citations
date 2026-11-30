@@ -149,6 +149,7 @@ newest version; cite the version DOI if you need to pin an exact release.
 | | |
 |---|---|
 | Concept DOI (all versions) | [10.5281/zenodo.21598030](https://doi.org/10.5281/zenodo.21598030) |
+| Version 1.1.0 | [10.5281/zenodo.24683023](https://doi.org/10.5281/zenodo.24683023) |
 | Version 1.0.0 | [10.5281/zenodo.21598031](https://doi.org/10.5281/zenodo.21598031) |
 
 > Nimistu MTÜ (2026). *Estonian Case-Law Citation Network* (Version 1.1.0)
