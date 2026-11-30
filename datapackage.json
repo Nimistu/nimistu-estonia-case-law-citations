@@ -1,10 +1,11 @@
 {
   "name": "estonia-case-law-citation-network",
   "title": "Estonian Case-Law Citation Network",
-  "description": "Every citation made by an Estonian court decision, as a machine-readable graph: 3.05 million decision-to-statute edges, 271,646 decision-to-decision edges and 18,359 decision-to-EU-instrument edges, spanning 1993-2026. Extracted from the full text of 564,176 published decisions. Contains no judgment text and no party names.",
+  "description": "Every citation made by an Estonian court decision, as a machine-readable graph: 5.15 million decision-to-statute edges, 279,930 decision-to-decision edges and 20,367 decision-to-EU-instrument edges, spanning 1993-2026. Extracted from the full text of 571,046 of 571,293 published decisions. Contains no judgment text and no party names.",
   "homepage": "https://lahend.ee",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "created": "2026-07-26T00:00:00Z",
+  "modified": "2026-11-30T00:00:00Z",
   "licenses": [
     {
       "name": "CC-BY-SA-4.0",
@@ -139,7 +140,7 @@
       "name": "acts",
       "path": "data/acts.csv.gz",
       "title": "Cited legislation (nodes)",
-      "description": "The 197 acts that Estonian case law actually cites. Abbreviations come from the curated resolver table, not from Riigi Teataja's sparse and occasionally incorrect lyhend field.",
+      "description": "The 224 acts that Estonian case law actually cites. Abbreviations come from the curated resolver table, not from Riigi Teataja's sparse and occasionally incorrect lyhend field.",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
@@ -178,7 +179,7 @@
       "name": "ruling-law-citations",
       "path": "data/ruling_law_citations.csv.gz",
       "title": "Decision to statutory provision (edges)",
-      "description": "The main edge table: which decision relies on which provision. 94.2% resolve to a known act.",
+      "description": "The main edge table: which decision relies on which provision. 95.2% resolve to a known act.",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",

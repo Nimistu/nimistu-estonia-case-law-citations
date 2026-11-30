@@ -9,20 +9,20 @@ Estonian courts publish their decisions, and the state publishes its legislation
 but nobody publishes the link between them. This dataset is that link: which
 decision relies on which statutory provision, which decision cites which earlier
 case, and which decisions apply EU law. It was extracted from the full text of
-564,176 published decisions spanning 1993 to 2026.
+571,293 published decisions spanning 1993 to 2026.
 
 It contains **no judgment text and no party names** — only identifiers, case
 numbers, section numbers and dates.
 
 | | |
 |---|---|
-| Decision → statutory provision | **3,050,433** edges (94.2% resolved to a specific act) |
-| Decision → earlier case | **271,647** edges |
-| Decision → EU instrument | **18,359** edges |
-| Decisions (nodes) | **564,176** (353,812 with full text available) |
-| Acts actually cited | **197** |
-| Distinct provisions cited | **9,684** |
-| Period covered | 21 October 1993 – 24 July 2026 |
+| Decision → statutory provision | **5,147,543** edges (95.2% resolved to a specific act) |
+| Decision → earlier case | **279,930** edges |
+| Decision → EU instrument | **20,367** edges |
+| Decisions (nodes) | **571,293** (571,046 with full text available) |
+| Acts actually cited | **224** |
+| Distinct provisions cited | **12,700** |
+| Period covered | 21 October 1993 – 27 November 2026 |
 
 ## Why this exists
 
@@ -35,23 +35,27 @@ been answerable at scale here.
 
 A few things the data shows immediately:
 
-- **Case law concentrates hard.** 3.05 million citations resolve to just 197
-  acts, and to 9,684 distinct provisions.
+- **Case law concentrates hard.** 5.15 million citations resolve to just 224
+  acts, and to 12,700 distinct provisions.
 - **Procedure dominates substance.** The single most-cited provision is
-  Tsiviilkohtumenetluse seadustik § 162 (allocation of costs), cited by 87,324
-  decisions, ahead of Võlaõigusseadus § 113 (default interest) at 81,403.
-- **Most litigation is about money.** Six of the ten most-cited provisions
-  concern costs, interest or the performance of obligations.
+  Tsiviilkohtumenetluse seadustik § 162 (allocation of costs), cited by 91,568
+  decisions, ahead of Kriminaalmenetluse seadustik § 180 (costs on conviction)
+  at 83,988 and Võlaõigusseadus § 113 (default interest) at 83,919.
+- **Much of litigation is about money.** Five of the ten most-cited provisions
+  concern procedural costs or default interest.
+- **Drunk driving is the most-cited offence.** Karistusseadustik § 424
+  (driving while intoxicated) is cited by 62,099 decisions, the most of any
+  provision defining a crime.
 
 ## Files
 
 | File | Rows | What it is |
 |---|---|---|
-| `data/rulings.csv.gz` | 564,176 | Decisions (nodes): court, instance, case type, date, authority score |
-| `data/acts.csv.gz` | 197 | Cited legislation (nodes) |
-| `data/ruling_law_citations.csv.gz` | 3,050,433 | Decision → provision (the main edge table) |
-| `data/ruling_citations.csv.gz` | 271,647 | Decision → earlier case |
-| `data/eu_citations.csv.gz` | 18,359 | Decision → EU instrument (CELEX) |
+| `data/rulings.csv.gz` | 571,293 | Decisions (nodes): court, instance, case type, date, authority score |
+| `data/acts.csv.gz` | 224 | Cited legislation (nodes) |
+| `data/ruling_law_citations.csv.gz` | 5,147,543 | Decision → provision (the main edge table) |
+| `data/ruling_citations.csv.gz` | 279,930 | Decision → earlier case |
+| `data/eu_citations.csv.gz` | 20,367 | Decision → EU instrument (CELEX) |
 
 Full field descriptions are in `datapackage.json`
 ([Frictionless Data Package](https://specs.frictionlessdata.io/data-package/),
@@ -94,7 +98,7 @@ resolved against the consolidated legislation corpus:
 
 1. **Provision references** (`TsMS § 162 lg 1`, `VÕS § 113 lõige 1`) are parsed
    into an act abbreviation, a section number and, where present, a subsection.
-2. **Abbreviations are resolved** through a curated mapping of 303 abbreviation
+2. **Abbreviations are resolved** through a curated mapping of 321 abbreviation
    forms to Riigi Teataja act group ids. This is deliberately not taken from
    Riigi Teataja's own `lyhend` field, which is populated for only a few hundred
    of 117,000 acts and contains errors — in that field `KarS` points at a 1990s
@@ -106,15 +110,15 @@ resolved against the consolidated legislation corpus:
 
 Read these before drawing conclusions.
 
-- **5.8% of provision citations are unresolved** (`act_id` is null). These are
+- **4.8% of provision citations are unresolved** (`act_id` is null). These are
   abbreviations with no curated mapping, mostly rare or repealed instruments.
   The abbreviation as written is retained in `act_abbrev_as_cited` so they can
   still be analysed or resolved by others.
-- **Only decisions with available full text could be mined.** 353,812 of
-  564,176 decisions have text; the rest appear as nodes with no outgoing edges.
-  Coverage is much better for recent years, so **citation counts are not
-  comparable across decades** without normalising by the number of decisions
-  with text in each year.
+- **Only decisions with available full text could be mined.** 571,046 of
+  571,293 decisions have text (up from 353,812 in version 1.0.0); the rest
+  appear as nodes with no outgoing edges. Riigi Teataja publishes far fewer
+  decisions for early years, so **citation counts are not comparable across
+  decades** without normalising by the number of decisions in each year.
 - **Cited case roots are not resolved to decision ids.** A case root may match
   several decisions (one per instance) or none in this corpus.
 - **A citation is not an endorsement.** The extraction records that a decision
@@ -130,6 +134,13 @@ The underlying decisions and legislation are public documents of the Republic of
 Estonia; the citation extraction, resolution and structuring are the work of
 Nimistu MTÜ.
 
+## Changelog
+
+- **1.1.0** (2026-11-30) - re-extracted once the corpus held full text for
+  almost every decision: statute citations 3.05M -> 5.15M,
+  decisions with text 353,812 -> 571,046, period extended to 27 November 2026.
+- **1.0.0** (2026-07-26) - first release.
+
 ## Citation
 
 Archived on Zenodo with a DOI. The concept DOI below always resolves to the
@@ -140,7 +151,7 @@ newest version; cite the version DOI if you need to pin an exact release.
 | Concept DOI (all versions) | [10.5281/zenodo.21598030](https://doi.org/10.5281/zenodo.21598030) |
 | Version 1.0.0 | [10.5281/zenodo.21598031](https://doi.org/10.5281/zenodo.21598031) |
 
-> Nimistu MTÜ (2026). *Estonian Case-Law Citation Network* (Version 1.0.0)
+> Nimistu MTÜ (2026). *Estonian Case-Law Citation Network* (Version 1.1.0)
 > [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21598030
 
 BibTeX:
@@ -151,7 +162,7 @@ BibTeX:
   title     = {Estonian Case-Law Citation Network},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {1.0.0},
+  version   = {1.1.0},
   doi       = {10.5281/zenodo.21598030},
   url       = {https://doi.org/10.5281/zenodo.21598030}
 }
